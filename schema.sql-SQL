@@ -1,0 +1,11 @@
+CREATE TABLE energy_bills (
+  id INT PRIMARY KEY,
+  bill_date DATE,
+  kwh FLOAT,
+  cost FLOAT
+);
+
+-- Month wise usage
+SELECT MONTH(bill_date) as month, SUM(kwh) as total_kwh
+FROM energy_bills
+GROUP BY MONTH(bill_date);
